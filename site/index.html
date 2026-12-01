@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja" data-mode="biz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="risakonisiの自己紹介。BIZ、ART、関西人の3つのモードでどうぞ。">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>risakonisi — BIZ</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./mode.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="wordmark" href="?mode=biz" aria-label="risakonisi ホーム">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        risakonisi<span class="wordmark-dot">.</span>
+      </a>
+      <nav class="mode-nav" aria-label="表示モード">
+        <a href="?mode=biz" data-switch="biz" aria-current="page">BIZ</a>
+        <a href="?mode=art" data-switch="art">ART</a>
+        <a href="?mode=kansai" data-switch="kansai">関西人</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="view" id="biz">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1><span>伝わるかたちを、</span><span>つくる。</span></h1>
+            <p>WebサイトやLPの制作と、3DやAIを使ったものづくり。<br class="desktop-break">伝えたいことを整理するところから、一緒につくります。</p>
+          </div>
+          <div class="poster poster-biz" aria-hidden="true">
+            <i class="corner top-left"></i><i class="corner top-right"></i><i class="corner bottom-left"></i><i class="corner bottom-right"></i>
+            <div class="orbits"></div>
+            <div class="orb"><span>r<span>.</span></span></div>
+            <i class="registration registration-top"></i><i class="registration registration-bottom"></i>
+          </div>
+        </div>
+        <section class="topics" aria-label="仕事">
+          <div class="topic"><span class="topic-mark" aria-hidden="true">↗</span><h2>Web制作</h2><p>サイトやLPを、構成から公開まで。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">◇</span><h2>3D・ものづくり</h2><p>立体にして、画面の外でも試す。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">✳</span><h2>制作とAI</h2><p>試作しながら、制作に使える方法を探す。</p></div>
+        </section>
+      </article>
+
+      <article class="view" id="art" hidden>
+        <div class="hero">
+          <div class="hero-copy">
+            <h1><span>ちいさな世界を、</span><span>つくる。</span></h1>
+            <p>524を描いたり、写真を撮ったり、手のひらサイズの立体をつくったり。気になったものを、いろんな形で残しています。</p>
+          </div>
+          <div class="poster poster-art" aria-hidden="true">
+            <div class="art-shadow"></div><div class="art-stem"></div>
+            <div class="art-flower"><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
+            <div class="art-flower art-flower-small"><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
+            <b class="art-spark art-spark-top">✦</b><b class="art-spark art-spark-bottom">✦</b>
+          </div>
+        </div>
+        <section class="topics" aria-label="作品づくり">
+          <div class="topic"><span class="topic-mark" aria-hidden="true">✳</span><h2>キャラクター</h2><p>オリジナルキャラクターの524。絵やLINEスタンプをつくっています。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">◉</span><h2>写真</h2><p>街を歩いて、気になった色や形を撮る。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">◇</span><h2>立体・ミニチュア</h2><p>小さなものをつくって、眺めて遊ぶ。</p></div>
+        </section>
+      </article>
+
+      <article class="view" id="kansai" hidden>
+        <div class="hero">
+          <div class="hero-copy">
+            <h1><span>なんや、</span><span>押してもうたな。</span></h1>
+            <p>まいど、risakonisiです。<br>Webも立体もつくるで。<br>「これ誰がつくんねん」ってやつ、だいたい私がつくってる。</p>
+          </div>
+          <div class="poster poster-kansai" aria-hidden="true">
+            <div class="comic-lines"></div>
+            <div class="comic-sticker"><div class="comic-ink"></div><div class="comic-paper"></div><strong>!?</strong></div>
+            <b class="comic-spark comic-spark-top">✦</b><b class="comic-spark comic-spark-bottom">✦</b>
+          </div>
+        </div>
+        <section class="topics" aria-label="ようつくるもん">
+          <div class="topic"><span class="topic-mark" aria-hidden="true">↗</span><h2>Web、つくるで。</h2><p>「ええ感じにして」から話、聞くで。まずその「ええ感じ」ってなんや。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">◇</span><h2>それ、立体にするん？</h2><p>せやで。気ぃついたら、ちっさいもんばっかり増えてる。</p></div>
+          <div class="topic"><span class="topic-mark" aria-hidden="true">✳</span><h2>524もおるで。</h2><p>描いたり、スタンプにしたり。ちょっと増やしすぎちゃうか。</p></div>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer"><small>© risakonisi</small></footer>
+  </div>
+  <p class="sr-only" id="mode-status" role="status"></p>
+</body>
+</html>
