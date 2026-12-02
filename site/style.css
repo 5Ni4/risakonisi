@@ -138,6 +138,12 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   letter-spacing: -.045em;
   font-feature-settings: "palt";
 }
+@supports (-webkit-text-stroke: 1px black) {
+  .intro-heading, .intro-details {
+    color: #fff;
+    -webkit-text-stroke: max(1px, .026em) var(--ink);
+  }
+}
 .intro-phrase {
   display: grid;
   grid-template-columns: max-content max-content;
@@ -153,6 +159,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   block-size: 1em;
   font-size: .64em;
   line-height: 1.03;
+  letter-spacing: -.011em;
   white-space: nowrap;
 }
 .intro-speaker { display: none; }
@@ -174,7 +181,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .biz-intro[data-scroll-intro]::after {
     content: "";
     display: block;
-    block-size: clamp(760px, 145svh, 1380px);
+    block-size: max(840px, 185svh);
   }
   [data-scroll-intro] .intro-stage {
     position: sticky;
@@ -185,21 +192,15 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   [data-scroll-intro] :is(.intro-speaker, .intro-design) {
     display: block;
     grid-area: 1 / 1;
-    transform: translateY(max(310px, 100svh));
   }
   [data-scroll-intro] .intro-engineer {
-    transform: translateX(calc(-1 * var(--engineer-shift, 0px)));
+    transform: translateX(calc((var(--engineer-progress, 0) - 1) * var(--engineer-shift, 0px)));
   }
-  [data-intro-playing] .intro-engineer {
-    animation: engineer-right 520ms cubic-bezier(.2, .7, .2, 1) forwards;
+  [data-scroll-intro] .intro-speaker {
+    transform: translateY(calc(var(--speaker-offset, 1) * max(310px, 100svh)));
   }
-  [data-intro-playing] .intro-speaker {
-    animation:
-      intro-rise 490ms cubic-bezier(.2, .72, .22, 1) 690ms forwards,
-      intro-leave 400ms cubic-bezier(.66, 0, .65, 1) 1520ms forwards;
-  }
-  [data-intro-playing] .intro-design {
-    animation: intro-rise 590ms cubic-bezier(.2, .72, .22, 1) 1550ms forwards;
+  [data-scroll-intro] .intro-design {
+    transform: translateY(calc(var(--design-offset, 1) * max(310px, 100svh)));
   }
   [data-scroll-intro] .intro-scroll {
     position: absolute;
@@ -212,20 +213,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
     font-size: 13px;
     font-weight: 650;
     letter-spacing: .09em;
-    transition: opacity 180ms ease;
-  }
-  [data-intro-playing] .intro-scroll {
-    opacity: 0;
-  }
-  @keyframes engineer-right {
-    to { transform: translateX(0); }
-  }
-  @keyframes intro-rise {
-    to { transform: translateY(0); }
-  }
-  @keyframes intro-leave {
-    from { transform: translateY(0); }
-    to { transform: translateY(calc(-1 * max(310px, 100svh))); }
+    opacity: calc(1 - var(--engineer-progress, 0));
   }
 }
 

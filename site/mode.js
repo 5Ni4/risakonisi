@@ -9,16 +9,33 @@ const views = [...document.querySelectorAll(".view")];
 const status = document.querySelector("#mode-status");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const intro = document.querySelector(".biz-intro");
+const introStage = intro.querySelector(".intro-stage");
 const introPhrase = intro.querySelector(".intro-phrase");
 const engineer = intro.querySelector(".intro-engineer");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
 
+function scrollPhase(progress, start, end) {
+  const fraction = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+  return fraction * fraction * (3 - 2 * fraction);
+}
+
 function updateIntro() {
   introFrame = null;
+  const distance = intro.offsetHeight - introStage.offsetHeight;
+  if (distance <= 0) {
+    return;
+  }
+
+  const stickyTop = parseFloat(getComputedStyle(introStage).top);
+  const progress = (stickyTop - intro.getBoundingClientRect().top) / distance;
   const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
   intro.style.setProperty("--engineer-shift", `${room}px`);
-  intro.toggleAttribute("data-intro-playing", window.scrollY > 20);
+  intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.015, 0.23));
+  const speakerEntry = scrollPhase(progress, 0.30, 0.52);
+  const speakerExit = scrollPhase(progress, 0.665, 0.84);
+  intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
+  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.68, 0.94));
 }
 
 function queueIntroUpdate() {
@@ -62,7 +79,9 @@ for (const link of links) {
     const url = new URL(window.location.href);
     url.searchParams.set("mode", link.dataset.switch);
     window.history.pushState(null, "", url);
-    intro.removeAttribute("data-intro-playing");
+    intro.style.removeProperty("--engineer-progress");
+    intro.style.removeProperty("--speaker-offset");
+    intro.style.removeProperty("--design-offset");
     renderMode(true);
     window.scrollTo(0, 0);
   });
