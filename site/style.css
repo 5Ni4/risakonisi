@@ -166,7 +166,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .biz-intro[data-scroll-intro]::after {
     content: "";
     display: block;
-    block-size: max(840px, 185svh);
+    block-size: max(1100px, 245svh);
   }
   [data-scroll-intro] .intro-stage {
     position: sticky;
