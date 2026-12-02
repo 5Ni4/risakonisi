@@ -8,6 +8,7 @@
   --focus: #2f5545;
   --sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
   --latin: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --intro-header-height: 96px;
 }
 
 :root[data-mode="art"] {
@@ -56,7 +57,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 
 .page { width: min(1220px, calc(100% - 104px)); margin-inline: auto; }
 .site-header {
-  min-height: 96px;
+  min-height: var(--intro-header-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,6 +120,77 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   color: var(--accent);
 }
 
+.intro-stage {
+  display: grid;
+  align-content: center;
+  min-height: max(290px, calc(100svh - var(--intro-header-height)));
+  border-bottom: 1px solid var(--line);
+}
+.intro-heading {
+  display: flex;
+  align-items: baseline;
+  gap: .28em;
+  margin: 0;
+  font-size: clamp(29px, 7.35vw, 110px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+  font-feature-settings: "palt";
+}
+.intro-prefix { flex: none; }
+.intro-window {
+  display: grid;
+  padding-inline: .14em;
+  background: var(--accent);
+}
+.intro-line {
+  display: block;
+  white-space: nowrap;
+}
+.intro-scroll { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mode="biz"] .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+  }
+  .biz-intro[data-scroll-intro]::after {
+    content: "";
+    display: block;
+    block-size: clamp(520px, 110svh, 1000px);
+  }
+  [data-scroll-intro] .intro-stage {
+    position: sticky;
+    top: var(--intro-header-height);
+    padding-bottom: 42px;
+  }
+  [data-scroll-intro] .intro-window {
+    overflow: hidden;
+    block-size: 1.25em;
+  }
+  [data-scroll-intro] .intro-line {
+    grid-area: 1 / 1;
+    transform: translateY(calc((var(--line-index, 0) - var(--intro-progress, 0)) * 100%));
+  }
+  [data-scroll-intro] .intro-line:nth-child(2) { --line-index: 1; }
+  [data-scroll-intro] .intro-line:nth-child(3) { --line-index: 2; }
+  [data-scroll-intro] .intro-scroll {
+    position: absolute;
+    inset: auto 0 24px;
+    display: flex;
+    justify-content: center;
+    gap: .55em;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .09em;
+    opacity: min(1, calc(2 - var(--intro-progress, 0)));
+  }
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
@@ -126,7 +198,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   align-items: center;
   padding-block: clamp(32px, 5vw, 72px);
 }
-.hero h1 {
+.hero :is(h1, .hero-heading) {
   margin: 0 0 30px;
   font-size: clamp(38px, 5.8vw, 88px);
   line-height: 1.13;
@@ -134,7 +206,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   letter-spacing: -.065em;
   font-feature-settings: "palt";
 }
-.hero h1 span { display: block; }
+.hero :is(h1, .hero-heading) span { display: block; }
 .hero p {
   max-width: 36em;
   margin: 0;
@@ -484,15 +556,25 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .desktop-break { display: none; }
 }
 @media (max-width: 740px) {
+  :root { --intro-header-height: 76px; }
   .page { width: calc(100% - 36px); }
-  .site-header { min-height: 76px; gap: 8px; }
+  .site-header { gap: 8px; }
   .wordmark { font-size: 21px; }
   .brand-mark { width: 26px; height: 26px; margin-right: 6px; font-size: 16px; }
   .mode-nav { gap: 1px; padding: 3px; }
   .mode-nav a { min-width: 44px; min-height: 44px; padding-inline: 8px; font-size: 12px; }
   .hero { grid-template-columns: 1fr; gap: 25px; padding-block: 35px 30px; }
-  .hero h1 { margin-bottom: 17px; }
-  .hero h1 { font-size: clamp(36px, 9.4vw, 64px); }
+  .intro-heading {
+    display: grid;
+    justify-items: start;
+    gap: .18em;
+    font-size: clamp(29px, 8.7vw, 62px);
+  }
+  .intro-prefix { font-size: .83em; }
+  .hero :is(h1, .hero-heading) {
+    margin-bottom: 17px;
+    font-size: clamp(36px, 9.4vw, 64px);
+  }
   .hero p { font-size: 14px; }
   .poster { aspect-ratio: 1.45; }
   .orb { font-size: clamp(72px, 20vw, 125px); }
