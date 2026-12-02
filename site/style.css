@@ -170,7 +170,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .biz-intro[data-scroll-intro] {
-    --intro-scroll-scale: 1.125;
+    --intro-scroll-scale: 1.2;
   }
   .biz-intro[data-scroll-intro]::after {
     content: "";
@@ -191,13 +191,18 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   }
   [data-scroll-intro] .biz-work {
     --reveal-edge: calc(var(--scene-open, 0) * 120%);
+    --reveal-tint: calc(var(--scene-tone, 0) * 100%);
     display: grid;
     grid-area: 1 / 1;
     align-items: center;
     position: relative;
     z-index: 2;
     background: var(--paper);
+    background: color-mix(in srgb, var(--paper), #7d8b59 var(--reveal-tint));
     clip-path: polygon(0 0, var(--reveal-edge) 0, calc(var(--reveal-edge) - 20%) 100%, 0 100%);
+  }
+  [data-scroll-intro] .biz-work .hero p {
+    color: color-mix(in srgb, var(--muted), var(--ink) var(--reveal-tint));
   }
   [data-scroll-intro] .biz-work::after {
     content: "";
