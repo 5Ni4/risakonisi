@@ -10,8 +10,10 @@ const status = document.querySelector("#mode-status");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const intro = document.querySelector(".biz-intro");
 const introStage = intro.querySelector(".intro-stage");
+const introHeading = intro.querySelector(".intro-heading");
 const introPhrase = intro.querySelector(".intro-phrase");
 const engineer = intro.querySelector(".intro-engineer");
+const design = intro.querySelector(".intro-design");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
 
@@ -30,12 +32,19 @@ function updateIntro() {
   const stickyTop = parseFloat(getComputedStyle(introStage).top);
   const progress = (stickyTop - intro.getBoundingClientRect().top) / distance;
   const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
+  const prefixWidth = introPhrase.getBoundingClientRect().left - introHeading.getBoundingClientRect().left;
+  const rowHeight = engineer.offsetHeight + parseFloat(getComputedStyle(introHeading).rowGap);
+  const passingRoom = Math.max(0, introHeading.clientWidth - prefixWidth - design.offsetWidth);
+  const designDetour = Math.min(passingRoom, Math.max(0, engineer.offsetWidth - prefixWidth + 6));
   intro.style.setProperty("--engineer-shift", `${room}px`);
   intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.015, 0.23));
+  intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.67, 0.82)}px`);
+  intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.73, 0.83)}px`);
   const speakerEntry = scrollPhase(progress, 0.30, 0.52);
   const speakerExit = scrollPhase(progress, 0.665, 0.84);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
   intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.68, 0.94));
+  intro.style.setProperty("--design-shift", `${designDetour * (1 - scrollPhase(progress, 0.93, 0.97))}px`);
 }
 
 function queueIntroUpdate() {
@@ -80,8 +89,11 @@ for (const link of links) {
     url.searchParams.set("mode", link.dataset.switch);
     window.history.pushState(null, "", url);
     intro.style.removeProperty("--engineer-progress");
+    intro.style.removeProperty("--engineer-drop");
+    intro.style.removeProperty("--engineer-return");
     intro.style.removeProperty("--speaker-offset");
     intro.style.removeProperty("--design-offset");
+    intro.style.removeProperty("--design-shift");
     renderMode(true);
     window.scrollTo(0, 0);
   });
