@@ -169,10 +169,13 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 .intro-scroll { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .biz-intro[data-scroll-intro] {
+    --intro-scroll-scale: 1.125;
+  }
   .biz-intro[data-scroll-intro]::after {
     content: "";
     display: block;
-    block-size: calc(max(1240px, 275svh) * 1.25);
+    block-size: calc(max(1240px, 275svh) * var(--intro-scroll-scale));
   }
   [data-scroll-intro] .intro-stage {
     display: grid;
@@ -186,27 +189,13 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
     position: relative;
     padding-bottom: 42px;
   }
-  [data-scroll-intro] .intro-stage::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 200vmax;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--paper);
-    box-shadow: 0 0 0 1px var(--line);
-    transform: translate(-50%, -50%) scale(var(--scene-cover, 0));
-    z-index: 2;
-    pointer-events: none;
-  }
   [data-scroll-intro] .biz-work {
     --reveal-edge: calc(var(--scene-open, 0) * 120%);
     display: grid;
     grid-area: 1 / 1;
     align-items: center;
     position: relative;
-    z-index: 3;
+    z-index: 2;
     background: var(--paper);
     clip-path: polygon(0 0, var(--reveal-edge) 0, calc(var(--reveal-edge) - 20%) 100%, 0 100%);
   }

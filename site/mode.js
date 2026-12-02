@@ -31,9 +31,10 @@ function updateIntro() {
     return;
   }
 
-  const stickyTop = parseFloat(getComputedStyle(introStage).top);
-  const scrollProgress = (stickyTop - intro.getBoundingClientRect().top) / distance;
-  const progress = scrollProgress / 0.8;
+  const stageStyle = getComputedStyle(introStage);
+  const stickyTop = parseFloat(stageStyle.top);
+  const scrollScale = Number(stageStyle.getPropertyValue("--intro-scroll-scale"));
+  const progress = (stickyTop - intro.getBoundingClientRect().top) / distance * scrollScale;
   const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
   const prefixWidth = introPhrase.getBoundingClientRect().left - introHeading.getBoundingClientRect().left;
   const rowHeight = engineer.offsetHeight + parseFloat(getComputedStyle(introHeading).rowGap);
@@ -45,8 +46,7 @@ function updateIntro() {
   const speakerExit = scrollPhase(progress, 0.445, 0.565);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
   intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, 0.93));
-  intro.style.setProperty("--scene-cover", scrollPhase(scrollProgress, 0.80, 0.89));
-  intro.style.setProperty("--scene-open", scrollPhase(scrollProgress, 0.90, 0.99));
+  intro.style.setProperty("--scene-open", scrollPhase(progress, 1, 1.1125));
 }
 
 function queueIntroUpdate() {
@@ -101,7 +101,6 @@ for (const link of links) {
     intro.style.removeProperty("--engineer-return");
     intro.style.removeProperty("--speaker-offset");
     intro.style.removeProperty("--design-offset");
-    intro.style.removeProperty("--scene-cover");
     intro.style.removeProperty("--scene-open");
     renderMode(true);
     window.scrollTo(0, 0);
