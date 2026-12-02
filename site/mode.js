@@ -47,8 +47,11 @@ function updateIntro() {
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
   intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, 0.93));
   const revealEnd = 1.1125;
+  const revealTone = 1 - scrollPhase(progress, revealEnd, 1.19);
+  const inkSwitch = Number(stageStyle.getPropertyValue("--reveal-ink-switch"));
   intro.style.setProperty("--scene-open", scrollPhase(progress, 1, revealEnd));
-  intro.style.setProperty("--scene-tone", 1 - scrollPhase(progress, revealEnd, 1.19));
+  intro.style.setProperty("--scene-tone", revealTone);
+  intro.toggleAttribute("data-reveal-dark", revealTone >= inkSwitch);
 }
 
 function queueIntroUpdate() {
@@ -105,6 +108,7 @@ for (const link of links) {
     intro.style.removeProperty("--design-offset");
     intro.style.removeProperty("--scene-open");
     intro.style.removeProperty("--scene-tone");
+    intro.removeAttribute("data-reveal-dark");
     renderMode(true);
     window.scrollTo(0, 0);
   });
