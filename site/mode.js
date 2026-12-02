@@ -4,7 +4,10 @@ const modes = {
   kansai: "関西人",
 };
 
-const links = [...document.querySelectorAll("[data-switch]")];
+const header = document.querySelector(".site-header");
+const footer = document.querySelector(".site-footer");
+const modeNav = document.querySelector(".mode-nav");
+const links = [...modeNav.querySelectorAll("[data-switch]")];
 const views = [...document.querySelectorAll(".view")];
 const status = document.querySelector("#mode-status");
 const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -13,7 +16,6 @@ const introStage = intro.querySelector(".intro-stage");
 const introHeading = intro.querySelector(".intro-heading");
 const introPhrase = intro.querySelector(".intro-phrase");
 const engineer = intro.querySelector(".intro-engineer");
-const design = intro.querySelector(".intro-design");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
 
@@ -34,8 +36,6 @@ function updateIntro() {
   const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
   const prefixWidth = introPhrase.getBoundingClientRect().left - introHeading.getBoundingClientRect().left;
   const rowHeight = engineer.offsetHeight + parseFloat(getComputedStyle(introHeading).rowGap);
-  const passingRoom = Math.max(0, introHeading.clientWidth - prefixWidth - design.offsetWidth);
-  const designDetour = Math.min(passingRoom, Math.max(0, engineer.offsetWidth - prefixWidth + 6));
   intro.style.setProperty("--engineer-shift", `${room}px`);
   intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.015, 0.23));
   intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.67, 0.82)}px`);
@@ -43,8 +43,7 @@ function updateIntro() {
   const speakerEntry = scrollPhase(progress, 0.30, 0.52);
   const speakerExit = scrollPhase(progress, 0.665, 0.84);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
-  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.68, 0.94));
-  intro.style.setProperty("--design-shift", `${designDetour * (1 - scrollPhase(progress, 0.93, 0.97))}px`);
+  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.71, 0.95));
 }
 
 function queueIntroUpdate() {
@@ -59,6 +58,12 @@ function renderMode(announce = false) {
   document.documentElement.dataset.mode = mode;
   document.title = `risakonisi — ${modes[mode]}`;
   themeColor.content = getComputedStyle(document.body).backgroundColor;
+  const navContainer = mode === "biz" ? footer : header;
+  if (modeNav.parentElement !== navContainer) {
+    const focusedLink = links.includes(document.activeElement) ? document.activeElement : null;
+    navContainer.append(modeNav);
+    focusedLink?.focus({ preventScroll: true });
+  }
 
   for (const view of views) {
     view.hidden = view.id !== mode;
@@ -93,7 +98,6 @@ for (const link of links) {
     intro.style.removeProperty("--engineer-return");
     intro.style.removeProperty("--speaker-offset");
     intro.style.removeProperty("--design-offset");
-    intro.style.removeProperty("--design-shift");
     renderMode(true);
     window.scrollTo(0, 0);
   });

@@ -6,8 +6,8 @@
   <meta name="description" content="risakonisiの自己紹介。BIZ、ART、関西人の3つのモードでどうぞ。">
   <meta name="theme-color" content="#f4f3ed">
   <title>risakonisi — BIZ</title>
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script src="./mode.js?v=7" defer></script>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script src="./mode.js?v=8" defer></script>
 </head>
 <body>
   <div class="page">
@@ -16,11 +16,6 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         risakonisi<span class="wordmark-dot">.</span>
       </a>
-      <nav class="mode-nav" aria-label="表示モード">
-        <a href="?mode=biz" data-switch="biz" aria-current="page">BIZ</a>
-        <a href="?mode=art" data-switch="art">ART</a>
-        <a href="?mode=kansai" data-switch="kansai">関西人</a>
-      </nav>
     </header>
 
     <main id="main">
@@ -99,7 +94,14 @@
         </section>
       </article>
     </main>
-    <footer class="site-footer"><small>© risakonisi</small></footer>
+    <footer class="site-footer">
+      <small>© risakonisi</small>
+      <nav class="mode-nav" aria-label="表示モード">
+        <a href="?mode=biz" data-switch="biz" aria-current="page">BIZ</a>
+        <a href="?mode=art" data-switch="art">ART</a>
+        <a href="?mode=kansai" data-switch="kansai">関西人</a>
+      </nav>
+    </footer>
   </div>
   <p class="sr-only" id="mode-status" role="status"></p>
 </body>

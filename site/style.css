@@ -11,6 +11,10 @@
   --intro-header-height: 96px;
 }
 
+:root[data-mode="biz"] {
+  --intro-header-height: 0px;
+}
+
 :root[data-mode="art"] {
   --paper: #fff2ea;
   --ink: #3a1c31;
@@ -64,6 +68,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   gap: 20px;
   border-bottom: 1px solid var(--line);
 }
+[data-mode="biz"] .site-header { display: none; }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -158,12 +163,6 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 .intro-scroll { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-mode="biz"] .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: var(--paper);
-  }
   .biz-intro[data-scroll-intro]::after {
     content: "";
     display: block;
@@ -204,7 +203,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
-    transform: translate(var(--design-shift, 0px), calc(var(--design-offset, 1) * max(310px, 100svh)));
+    transform: translateX(calc(var(--design-offset, 1) * 100vw));
   }
   [data-scroll-intro] .intro-scroll {
     position: absolute;
@@ -576,6 +575,12 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 #kansai .topic p { font-weight: 580; }
 .site-footer { padding: 21px 0 24px; color: var(--muted); font: 600 12px/1.4 Arial, sans-serif; }
 .site-footer small { font-size: inherit; }
+[data-mode="biz"] .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
 [data-mode="kansai"] .site-footer {
   margin-top: 12px;
   border-top: 3px solid var(--ink);
