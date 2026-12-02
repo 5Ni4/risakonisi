@@ -37,13 +37,13 @@ function updateIntro() {
   const prefixWidth = introPhrase.getBoundingClientRect().left - introHeading.getBoundingClientRect().left;
   const rowHeight = engineer.offsetHeight + parseFloat(getComputedStyle(introHeading).rowGap);
   intro.style.setProperty("--engineer-shift", `${room}px`);
-  intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.012, 0.175));
-  intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.505, 0.62)}px`);
-  intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.55, 0.63)}px`);
-  const speakerEntry = scrollPhase(progress, 0.225, 0.392);
-  const speakerExit = scrollPhase(progress, 0.50, 0.635);
+  intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
+  intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.565, 0.668)}px`);
+  intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.605, 0.675)}px`);
+  const speakerEntry = scrollPhase(progress, 0.20, 0.35);
+  const speakerExit = scrollPhase(progress, 0.445, 0.565);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
-  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.71, 0.91));
+  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, 0.93));
 }
 
 function queueIntroUpdate() {
