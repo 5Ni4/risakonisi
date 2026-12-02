@@ -10,8 +10,15 @@ const status = document.querySelector("#mode-status");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const intro = document.querySelector(".biz-intro");
 const introStage = intro.querySelector(".intro-stage");
+const introPhrase = intro.querySelector(".intro-phrase");
+const engineer = intro.querySelector(".intro-engineer");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
+
+function easePhase(progress, start, end) {
+  const fraction = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+  return fraction * fraction * (3 - 2 * fraction);
+}
 
 function updateIntro() {
   introFrame = null;
@@ -22,11 +29,11 @@ function updateIntro() {
 
   const stickyTop = parseFloat(getComputedStyle(introStage).top);
   const scrolled = stickyTop - intro.getBoundingClientRect().top;
-  const progress = Math.min(2, Math.max(0, (scrolled / distance) * 2));
-  const step = Math.floor(progress);
-  const transition = Math.min(1, Math.max(0, (progress - step - 0.2) / 0.6));
-  const eased = transition * transition * (3 - 2 * transition);
-  intro.style.setProperty("--intro-progress", step + eased);
+  const progress = scrolled / distance;
+  const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
+  intro.style.setProperty("--engineer-shift", `${room * easePhase(progress, 0.03, 0.25)}px`);
+  intro.style.setProperty("--speaker-rise", easePhase(progress, 0.32, 0.55));
+  intro.style.setProperty("--design-rise", easePhase(progress, 0.66, 0.89));
 }
 
 function queueIntroUpdate() {
@@ -70,7 +77,9 @@ for (const link of links) {
     const url = new URL(window.location.href);
     url.searchParams.set("mode", link.dataset.switch);
     window.history.pushState(null, "", url);
-    intro.style.removeProperty("--intro-progress");
+    intro.style.removeProperty("--engineer-shift");
+    intro.style.removeProperty("--speaker-rise");
+    intro.style.removeProperty("--design-rise");
     renderMode(true);
     window.scrollTo(0, 0);
   });
