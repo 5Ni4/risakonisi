@@ -132,14 +132,14 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   align-items: center;
   gap: .28em;
   margin: 0;
-  font-size: clamp(29px, 7.35vw, 110px);
+  font-size: clamp(23px, 6.6vw, 91px);
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: -.045em;
   font-feature-settings: "palt";
 }
 @supports (-webkit-text-stroke: 1px black) {
-  .intro-heading, .intro-details {
+  .intro-heading {
     color: #fff;
     -webkit-text-stroke: max(1px, .026em) var(--ink);
   }
@@ -155,11 +155,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 }
 .intro-details {
   display: grid;
-  align-items: start;
-  block-size: 1em;
-  font-size: .64em;
-  line-height: 1.03;
-  letter-spacing: -.011em;
+  block-size: 1.25em;
   white-space: nowrap;
 }
 .intro-speaker { display: none; }
@@ -593,10 +589,8 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .intro-heading {
     grid-template-columns: minmax(0, 1fr);
     gap: .18em;
-    font-size: clamp(29px, 8.7vw, 62px);
+    font-size: clamp(23px, 8vw, 58px);
   }
-  .intro-prefix { font-size: .83em; }
-  .intro-details { font-size: .6em; }
   .hero :is(h1, .hero-heading) {
     margin-bottom: 17px;
     font-size: clamp(36px, 9.4vw, 64px);
