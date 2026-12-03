@@ -420,7 +420,8 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   font-size: 15px;
   line-height: 1.85;
 }
-.drawer-photos, .drawer-gallery {
+.drawer-photos {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -428,7 +429,6 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   gap: clamp(10px, 2vw, 20px);
   margin-block: 20px 8px;
 }
-.drawer-photos { position: relative; }
 .drawer-photos > :is(blockquote, iframe) {
   width: 100% !important;
   min-width: 0 !important;
@@ -436,11 +436,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   margin: 0 !important;
 }
 .drawer-photos blockquote { padding: 15px; border: 1px solid var(--line); }
-.drawer-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 740px; padding: 0; list-style: none; }
-.drawer-gallery a { display: block; font-size: 13px; font-weight: 650; text-decoration: none; }
-.drawer-gallery img { display: block; width: 100%; height: auto; margin-bottom: 6px; background: white; }
-.drawer-gallery a:hover, .drawer-link:hover { text-decoration-thickness: 2px; }
-.drawer-gallery a:hover span { text-decoration: underline; }
+.drawer-link:hover { text-decoration-thickness: 2px; }
 .drawer-link {
   display: inline-flex;
   align-items: center;
