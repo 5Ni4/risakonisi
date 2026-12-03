@@ -16,6 +16,7 @@ const introStage = intro.querySelector(".intro-stage");
 const introHeading = intro.querySelector(".intro-heading");
 const introPhrase = intro.querySelector(".intro-phrase");
 const engineer = intro.querySelector(".intro-engineer");
+const drawer = document.querySelector("#hikidashi");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
 
@@ -119,4 +120,15 @@ window.addEventListener("scroll", queueIntroUpdate, { passive: true });
 window.addEventListener("resize", queueIntroUpdate);
 reduceMotion.addEventListener("change", queueIntroUpdate);
 window.addEventListener("popstate", () => renderMode(true));
+drawer.addEventListener("toggle", () => {
+  if (!drawer.open || document.querySelector("#instagram-embed-script")) return;
+
+  const script = document.createElement("script");
+  script.id = "instagram-embed-script";
+  script.src = "https://www.instagram.com/embed.js";
+  script.async = true;
+  script.addEventListener("load", () => window.instgrm?.Embeds.process(), { once: true });
+  script.addEventListener("error", () => script.remove(), { once: true });
+  document.head.append(script);
+});
 renderMode();

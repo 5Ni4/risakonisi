@@ -65,7 +65,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 
 .page { width: var(--page-width); margin-inline: auto; }
 [data-mode="biz"] .page { width: 100%; }
-:is(.intro-opening, .biz-work .hero, .biz-experience, .biz-services, [data-mode="biz"] .site-footer) {
+:is(.intro-opening, .biz-work .hero, .biz-experience, .biz-services, .biz-drawer, [data-mode="biz"] .site-footer) {
   width: var(--page-width);
   margin-inline: auto;
 }
@@ -384,6 +384,73 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 }
 .biz-service-link:hover { background: var(--accent); }
 
+.biz-drawer { border-bottom: 1px solid var(--line); }
+.biz-drawer summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: clamp(21px, 3.5vw, 42px);
+  list-style: none;
+  font-size: clamp(25px, 4vw, 46px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  cursor: pointer;
+}
+.biz-drawer summary::-webkit-details-marker { display: none; }
+.biz-drawer summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.drawer-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--accent);
+  font: 24px/1 Arial, sans-serif;
+}
+.drawer-toggle::before { content: "+"; }
+.biz-drawer[open] .drawer-toggle::before { content: "−"; }
+.drawer-section { padding-block: clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); }
+.drawer-section h2 { margin: 0 0 10px; font-size: clamp(21px, 3vw, 35px); letter-spacing: -.035em; }
+.drawer-section p {
+  max-width: 43em;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.drawer-photos, .drawer-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  max-width: 830px;
+  gap: clamp(10px, 2vw, 20px);
+  margin-block: 20px 8px;
+}
+.drawer-photos { position: relative; }
+.drawer-photos > :is(blockquote, iframe) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.drawer-photos blockquote { padding: 15px; border: 1px solid var(--line); }
+.drawer-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 740px; padding: 0; list-style: none; }
+.drawer-gallery a { display: block; font-size: 13px; font-weight: 650; text-decoration: none; }
+.drawer-gallery img { display: block; width: 100%; height: auto; margin-bottom: 6px; background: white; }
+.drawer-gallery a:hover, .drawer-link:hover { text-decoration-thickness: 2px; }
+.drawer-gallery a:hover span { text-decoration: underline; }
+.drawer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 750;
+  text-underline-offset: 4px;
+}
+
 #art .hero h1 {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   font-weight: 800;
@@ -680,6 +747,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .biz-service { padding-inline: 0; }
   .biz-service:nth-child(2) { border-inline-start: 0; border-top: 1px solid var(--line); }
   .biz-site-diagnosis h2 span { display: block; }
+  .drawer-photos { grid-template-columns: 1fr; }
   .poster { aspect-ratio: 1.45; }
   #kansai .hero { gap: 27px; padding-block: 35px 30px; }
   #kansai .hero h1 { margin-bottom: 21px; font-size: clamp(49px, 14.35vw, 96px); }
