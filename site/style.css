@@ -341,7 +341,12 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   padding: clamp(33px, 5vw, 74px) clamp(18px, 3.25vw, 48px);
 }
 .biz-service:first-child { padding-inline-start: 0; }
-.biz-service + .biz-service { border-inline-start: 1px solid var(--line); padding-inline-end: 0; }
+.biz-service:nth-child(2) { border-inline-start: 1px solid var(--line); padding-inline-end: 0; }
+.biz-site-diagnosis {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-inline: 0;
+}
 .biz-service-label {
   margin: 0 0 16px;
   color: var(--muted);
@@ -672,8 +677,9 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   .hero p { font-size: 14px; }
   .biz-experience, .biz-services { grid-template-columns: 1fr; }
   .biz-experience a { padding-block: 10px; }
-  .biz-service, .biz-service + .biz-service { padding-inline: 0; }
-  .biz-service + .biz-service { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .biz-service { padding-inline: 0; }
+  .biz-service:nth-child(2) { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .biz-site-diagnosis h2 span { display: block; }
   .poster { aspect-ratio: 1.45; }
   #kansai .hero { gap: 27px; padding-block: 35px 30px; }
   #kansai .hero h1 { margin-bottom: 21px; font-size: clamp(49px, 14.35vw, 96px); }
