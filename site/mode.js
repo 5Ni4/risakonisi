@@ -40,33 +40,38 @@ function updateIntro() {
   const room = Math.max(0, introPhrase.clientWidth - engineer.offsetWidth);
   const prefixWidth = introPhrase.getBoundingClientRect().left - introHeading.getBoundingClientRect().left;
   const rowHeight = engineer.offsetHeight + parseFloat(getComputedStyle(introHeading).rowGap);
-  intro.style.setProperty("--engineer-shift", `${room}px`);
-  intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
-  intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.565, 0.668)}px`);
-  intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.605, 0.675)}px`);
   const speakerSettled = 0.35;
   const speakerLeaves = 0.445;
+  const speakerCleared = 0.565;
   const designSettled = 0.93;
   const revealStart = 1;
+  const revealEnd = 1.1125;
+  intro.style.setProperty("--engineer-shift", `${room}px`);
+  intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
+  intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, speakerCleared, 0.668)}px`);
+  intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.605, 0.675)}px`);
   const speakerEntry = scrollPhase(progress, 0.20, speakerSettled);
-  const speakerExit = scrollPhase(progress, speakerLeaves, 0.565);
+  const speakerExit = scrollPhase(progress, speakerLeaves, speakerCleared);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
   intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, designSettled));
-  const revealEnd = 1.1125;
   const revealTone = 1 - scrollPhase(progress, revealEnd, 1.19);
   const inkSwitch = Number(stageStyle.getPropertyValue("--reveal-ink-switch"));
   intro.style.setProperty("--scene-open", scrollPhase(progress, revealStart, revealEnd));
   intro.style.setProperty("--scene-tone", revealTone);
   intro.toggleAttribute("data-reveal-dark", revealTone >= inkSwitch);
 
-  const speakerFinished = progress >= speakerSettled && progress < speakerLeaves;
-  const designFinished = progress >= designSettled && progress < revealStart;
-  if (!speakerFinished && !designFinished) {
+  const activeFinish = intro.dataset.introFinish;
+  const finishVisible = activeFinish === "speaker"
+    ? progress >= speakerSettled && progress < speakerCleared
+    : progress >= designSettled && progress < revealEnd;
+  if (activeFinish && !finishVisible) {
     intro.removeAttribute("data-intro-finish");
-  } else if (previousIntroProgress < (speakerFinished ? speakerSettled : designSettled)) {
+  }
+  const speakerFinished = previousIntroProgress < speakerSettled && progress >= speakerSettled && progress < speakerLeaves;
+  const designFinished = previousIntroProgress < designSettled && progress >= designSettled && progress < revealStart;
+  if (speakerFinished || designFinished) {
     // Restart the effect if a fast scroll jumps directly between the two phrases.
-    if (intro.hasAttribute("data-intro-finish")) {
-      intro.removeAttribute("data-intro-finish");
+    if (activeFinish) {
       engineer.getBoundingClientRect();
     }
     intro.dataset.introFinish = speakerFinished ? "speaker" : "design";

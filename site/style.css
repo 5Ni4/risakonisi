@@ -254,11 +254,11 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   }
   [data-intro-finish] {
     --intro-shine-duration: 330ms;
-    --intro-star-duration: 410ms;
+    --intro-star-duration: 520ms;
   }
   [data-intro-finish="design"] {
     --intro-shine-duration: 420ms;
-    --intro-star-duration: 510ms;
+    --intro-star-duration: 620ms;
   }
   [data-intro-finish] .intro-shine,
   [data-intro-finish] .intro-stars {
@@ -278,47 +278,80 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
     background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .72) 50%, transparent 66%);
     animation: intro-shine var(--intro-shine-duration) ease-out both;
   }
+  .intro-stars {
+    --star-top-line: 0%;
+    --star-shape: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  }
+  [data-intro-finish="design"] .intro-stars {
+    --star-top-line: calc(-100% - .12em);
+  }
+  [data-intro-finish="speaker"] .intro-stars > :first-child {
+    --star-left: calc(8% - var(--engineer-shift) * .5);
+  }
   [data-intro-finish] .intro-stars > span {
     position: absolute;
     inset-inline-start: var(--star-left);
     inset-block-start: var(--star-top);
     inline-size: var(--star-size);
     block-size: var(--star-size);
-    background: var(--star-color, var(--accent));
-    clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
-    animation: intro-star var(--intro-star-duration) calc(var(--intro-shine-duration) * .62 + var(--star-delay, 0ms)) ease-out both;
+    background: var(--ink);
+    clip-path: var(--star-shape);
+    animation: intro-star var(--intro-star-duration) var(--star-delay, 0ms) ease-out both;
+  }
+  .intro-star-outline::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--star-size) * .19);
+    background: white;
+    clip-path: var(--star-shape);
   }
   .intro-stars > :nth-child(1) {
-    --star-size: clamp(4px, .08em, 5px);
-    --star-left: 86%;
-    --star-top: 0%;
-    --star-x: -17px;
-    --star-y: -24px;
-    --star-delay: 25ms;
+    --star-size: clamp(12px, .2em, 17px);
+    --star-left: 8%;
+    --star-top: var(--star-top-line);
+    --star-x: -14px;
+    --star-y: -28px;
   }
   .intro-stars > :nth-child(2) {
-    --star-size: clamp(6px, .105em, 7px);
-    --star-left: 92%;
-    --star-top: 3%;
-    --star-x: 6px;
-    --star-y: -29px;
-    --star-color: var(--ink);
+    --star-size: clamp(9px, .16em, 13px);
+    --star-left: 89%;
+    --star-top: var(--star-top-line);
+    --star-x: 9px;
+    --star-y: -31px;
+    --star-delay: 36ms;
   }
   .intro-stars > :nth-child(3) {
-    --star-size: clamp(8px, .14em, 10px);
-    --star-left: 100%;
-    --star-top: 8%;
+    --star-size: clamp(7px, .1em, 9px);
+    --star-left: 98%;
+    --star-top: 9%;
     --star-x: 15px;
     --star-y: -16px;
-    --star-delay: 45ms;
+    --star-delay: 72ms;
+  }
+  .intro-stars > :nth-child(4) {
+    --star-size: clamp(8px, .12em, 11px);
+    --star-left: 4%;
+    --star-top: 94%;
+    --star-x: -17px;
+    --star-y: 23px;
+    --star-delay: 64ms;
+  }
+  .intro-stars > :nth-child(5) {
+    --star-size: clamp(10px, .18em, 15px);
+    --star-left: 78%;
+    --star-top: 94%;
+    --star-x: 14px;
+    --star-y: 24px;
+    --star-delay: 20ms;
   }
   @keyframes intro-shine {
     from { transform: translateX(-105%); }
     to { transform: translateX(105%); }
   }
   @keyframes intro-star {
-    from { opacity: 0; transform: scale(.6); }
-    22% { opacity: .94; }
+    from { opacity: 0; transform: scale(.72); }
+    14% { opacity: 1; }
+    38% { opacity: .9; }
     to { opacity: 0; transform: translate(var(--star-x), var(--star-y)) rotate(24deg); }
   }
   [data-scroll-intro] .intro-speaker {
