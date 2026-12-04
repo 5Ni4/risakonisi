@@ -174,7 +174,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .biz-intro[data-scroll-intro] {
-    --intro-scroll-scale: 1.47;
+    --intro-scroll-scale: 1.52;
   }
   .biz-intro[data-scroll-intro]::after {
     content: "";

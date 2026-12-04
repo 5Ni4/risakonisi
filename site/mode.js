@@ -45,7 +45,7 @@ function updateIntro() {
   const speakerCleared = 0.565;
   const designSettled = 0.93;
   const revealStart = 1.18;
-  const revealEnd = revealStart + 0.20;
+  const revealEnd = revealStart + 0.25;
   const revealToneEnd = revealEnd + 0.0775;
   intro.style.setProperty("--engineer-shift", `${room}px`);
   intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
