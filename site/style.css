@@ -169,6 +169,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   background: var(--accent);
   white-space: nowrap;
 }
+.intro-shine, .intro-stars { display: none; }
 .intro-scroll { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -250,6 +251,75 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
       calc((var(--engineer-progress, 0) - 1) * var(--engineer-shift, 0px) - var(--engineer-return, 0px)),
       var(--engineer-drop, 0px)
     );
+  }
+  [data-intro-finish] {
+    --intro-shine-duration: 330ms;
+    --intro-star-duration: 410ms;
+  }
+  [data-intro-finish="design"] {
+    --intro-shine-duration: 420ms;
+    --intro-star-duration: 510ms;
+  }
+  [data-intro-finish] .intro-shine,
+  [data-intro-finish] .intro-stars {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  [data-intro-finish] .intro-shine {
+    z-index: -1;
+    overflow: hidden;
+  }
+  [data-intro-finish] .intro-shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .72) 50%, transparent 66%);
+    animation: intro-shine var(--intro-shine-duration) ease-out both;
+  }
+  [data-intro-finish] .intro-stars > span {
+    position: absolute;
+    inset-inline-start: var(--star-left);
+    inset-block-start: var(--star-top);
+    inline-size: var(--star-size);
+    block-size: var(--star-size);
+    background: var(--star-color, var(--accent));
+    clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+    animation: intro-star var(--intro-star-duration) calc(var(--intro-shine-duration) * .62 + var(--star-delay, 0ms)) ease-out both;
+  }
+  .intro-stars > :nth-child(1) {
+    --star-size: clamp(4px, .08em, 5px);
+    --star-left: 86%;
+    --star-top: 0%;
+    --star-x: -17px;
+    --star-y: -24px;
+    --star-delay: 25ms;
+  }
+  .intro-stars > :nth-child(2) {
+    --star-size: clamp(6px, .105em, 7px);
+    --star-left: 92%;
+    --star-top: 3%;
+    --star-x: 6px;
+    --star-y: -29px;
+    --star-color: var(--ink);
+  }
+  .intro-stars > :nth-child(3) {
+    --star-size: clamp(8px, .14em, 10px);
+    --star-left: 100%;
+    --star-top: 8%;
+    --star-x: 15px;
+    --star-y: -16px;
+    --star-delay: 45ms;
+  }
+  @keyframes intro-shine {
+    from { transform: translateX(-105%); }
+    to { transform: translateX(105%); }
+  }
+  @keyframes intro-star {
+    from { opacity: 0; transform: scale(.6); }
+    22% { opacity: .94; }
+    to { opacity: 0; transform: translate(var(--star-x), var(--star-y)) rotate(24deg); }
   }
   [data-scroll-intro] .intro-speaker {
     display: block;

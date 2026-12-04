@@ -19,6 +19,7 @@ const engineer = intro.querySelector(".intro-engineer");
 const drawer = document.querySelector("#hikidashi");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let introFrame = null;
+let previousIntroProgress;
 
 function scrollPhase(progress, start, end) {
   const fraction = Math.min(1, Math.max(0, (progress - start) / (end - start)));
@@ -43,16 +44,34 @@ function updateIntro() {
   intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
   intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, 0.565, 0.668)}px`);
   intro.style.setProperty("--engineer-return", `${(prefixWidth + room) * scrollPhase(progress, 0.605, 0.675)}px`);
-  const speakerEntry = scrollPhase(progress, 0.20, 0.35);
-  const speakerExit = scrollPhase(progress, 0.445, 0.565);
+  const speakerSettled = 0.35;
+  const speakerLeaves = 0.445;
+  const designSettled = 0.93;
+  const revealStart = 1;
+  const speakerEntry = scrollPhase(progress, 0.20, speakerSettled);
+  const speakerExit = scrollPhase(progress, speakerLeaves, 0.565);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
-  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, 0.93));
+  intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, designSettled));
   const revealEnd = 1.1125;
   const revealTone = 1 - scrollPhase(progress, revealEnd, 1.19);
   const inkSwitch = Number(stageStyle.getPropertyValue("--reveal-ink-switch"));
-  intro.style.setProperty("--scene-open", scrollPhase(progress, 1, revealEnd));
+  intro.style.setProperty("--scene-open", scrollPhase(progress, revealStart, revealEnd));
   intro.style.setProperty("--scene-tone", revealTone);
   intro.toggleAttribute("data-reveal-dark", revealTone >= inkSwitch);
+
+  const speakerFinished = progress >= speakerSettled && progress < speakerLeaves;
+  const designFinished = progress >= designSettled && progress < revealStart;
+  if (!speakerFinished && !designFinished) {
+    intro.removeAttribute("data-intro-finish");
+  } else if (previousIntroProgress < (speakerFinished ? speakerSettled : designSettled)) {
+    // Restart the effect if a fast scroll jumps directly between the two phrases.
+    if (intro.hasAttribute("data-intro-finish")) {
+      intro.removeAttribute("data-intro-finish");
+      engineer.getBoundingClientRect();
+    }
+    intro.dataset.introFinish = speakerFinished ? "speaker" : "design";
+  }
+  previousIntroProgress = progress;
 }
 
 function queueIntroUpdate() {
@@ -65,6 +84,8 @@ function renderMode(announce = false) {
   const requestedMode = new URLSearchParams(window.location.search).get("mode");
   const mode = Object.hasOwn(modes, requestedMode) ? requestedMode : "biz";
   document.documentElement.dataset.mode = mode;
+  previousIntroProgress = undefined;
+  intro.removeAttribute("data-intro-finish");
   document.title = `risakonisi — ${modes[mode]}`;
   themeColor.content = getComputedStyle(document.body).backgroundColor;
   const navContainer = mode === "biz" ? footer : header;
@@ -118,7 +139,11 @@ for (const link of links) {
 intro.setAttribute("data-scroll-intro", "");
 window.addEventListener("scroll", queueIntroUpdate, { passive: true });
 window.addEventListener("resize", queueIntroUpdate);
-reduceMotion.addEventListener("change", queueIntroUpdate);
+reduceMotion.addEventListener("change", () => {
+  previousIntroProgress = undefined;
+  intro.removeAttribute("data-intro-finish");
+  queueIntroUpdate();
+});
 window.addEventListener("popstate", () => renderMode(true));
 drawer.addEventListener("toggle", () => {
   if (!drawer.open || document.querySelector("#instagram-embed-script")) return;
