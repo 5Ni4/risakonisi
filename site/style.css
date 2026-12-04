@@ -395,6 +395,14 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
 }
 .output-list a:hover { text-decoration-color: currentColor; }
 .output-list small { display: block; margin-top: 3px; color: var(--muted); }
+.slide-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 710 / 399;
+  margin-block: 12px 6px;
+  border: 0;
+}
 
 .biz-drawer { border-bottom: 1px solid var(--line); }
 .biz-drawer summary {
