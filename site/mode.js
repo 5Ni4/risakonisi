@@ -44,8 +44,9 @@ function updateIntro() {
   const speakerLeaves = 0.445;
   const speakerCleared = 0.565;
   const designSettled = 0.93;
-  const revealStart = 1;
-  const revealEnd = 1.1125;
+  const revealStart = 1.18;
+  const revealEnd = revealStart + 0.1125;
+  const revealToneEnd = revealEnd + 0.0775;
   intro.style.setProperty("--engineer-shift", `${room}px`);
   intro.style.setProperty("--engineer-progress", scrollPhase(progress, 0.011, 0.156));
   intro.style.setProperty("--engineer-drop", `${rowHeight * scrollPhase(progress, speakerCleared, 0.668)}px`);
@@ -54,7 +55,7 @@ function updateIntro() {
   const speakerExit = scrollPhase(progress, speakerLeaves, speakerCleared);
   intro.style.setProperty("--speaker-offset", 1 - speakerEntry - speakerExit);
   intro.style.setProperty("--design-offset", 1 - scrollPhase(progress, 0.75, designSettled));
-  const revealTone = 1 - scrollPhase(progress, revealEnd, 1.19);
+  const revealTone = 1 - scrollPhase(progress, revealEnd, revealToneEnd);
   const inkSwitch = Number(stageStyle.getPropertyValue("--reveal-ink-switch"));
   intro.style.setProperty("--scene-open", scrollPhase(progress, revealStart, revealEnd));
   intro.style.setProperty("--scene-tone", revealTone);
